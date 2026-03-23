@@ -5,6 +5,24 @@ This folder contains sample agent samples for
 
 Each folder in this directory contains a different agent sample.
 
+## Consumer Law Application — GitHub Project milestones
+
+Every top-level agent package is assigned a **studio milestone** (M1–M8) for the fictional
+**Consumer Law Application** product, aligned with the GitHub project board:
+
+**[Project 11 — Consumer Law Application](https://github.com/users/sweeden-ttu/projects/11)**
+
+- Canonical milestone definitions and the full **sample → milestone** table:
+  **[`STUDIO_PROJECT_MILESTONES.md`](STUDIO_PROJECT_MILESTONES.md)**
+- Per-sample objective + demo prompts: **`STUDIO_MILESTONE.md`** inside each agent folder
+- Regenerate per-folder docs after editing the map:
+  `python3 scripts/gen_studio_milestones.py`
+- Append the milestone blurb to each sample `README.md` (once):
+  `python3 scripts/append_milestone_readme.py`
+
+If the board is private or milestone titles differ, update `STUDIO_PROJECT_MILESTONES.md`
+and the `AGENT_TO_MILESTONE` dict in `scripts/gen_studio_milestones.py` to match GitHub.
+
 ## Getting Started
 
 1.  **Prerequisites:**

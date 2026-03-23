@@ -12,7 +12,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""Marketing_coordinator Agent assists in creating effective online content."""
+"""Marketing_coordinator agent for legaltech campaign strategy."""
 
 from google.adk.agents import LlmAgent
 from google.adk.tools.agent_tool import AgentTool
@@ -29,11 +29,9 @@ marketing_coordinator = LlmAgent(
     name="marketing_coordinator",
     model=MODEL,
     description=(
-        "Establish a powerful online presence and connect with your audience "
-        "effectively. Guide you through defining your digital identity, from "
-        "choosing the perfect domain name and crafting a professional "
-        "website, to strategizing online marketing campaigns, "
-        "designing a memorable logo, and creating engaging short videos"
+        "Build and market legal-luminary.com and related legaltech offerings. "
+        "Guide domain, website, campaign, and brand execution for law firms, "
+        "lawyers, and candidate-facing messaging."
     ),
     instruction=prompt.MARKETING_COORDINATOR_PROMPT,
     tools=[

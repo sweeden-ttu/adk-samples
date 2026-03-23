@@ -151,3 +151,12 @@ Contributions are welcome! Please feel free to submit pull requests or open issu
 ## 📄 License
 
 This project is licensed under the Apache 2.0 License - see the [LICENSE file](LICENSE) for details.
+<!-- studio-milestone -->
+
+## Consumer Law Application milestone
+
+This sample is mapped to a **studio milestone** for the
+[Consumer Law Application](https://github.com/users/sweeden-ttu/projects/11) project.
+See **[`STUDIO_MILESTONE.md`](STUDIO_MILESTONE.md)** in this folder for the milestone ID,
+objectives, and demo prompts.
+

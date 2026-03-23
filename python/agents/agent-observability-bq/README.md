@@ -1,6 +1,6 @@
-# Agent Observability (BigQuery)
+# Agent Observability (BigQuery, Tax Reasoning)
 
-This sample demonstrates how to build an agent that interacts directly with Google BigQuery, while also leveraging the `BigQueryAgentAnalyticsPlugin` for observability and logging. 
+This sample demonstrates how to build an agent that interacts with Google BigQuery for accounting/tax workflows, while leveraging the `BigQueryAgentAnalyticsPlugin` to log reasoning traces for expense classification and IRS reporting support.
 
 ## Features
 
@@ -56,3 +56,12 @@ Ask the agent a question like:
 > "Write and run a query to get the top 10 most popular programming languages on GitHub using `bigquery-public-data.github_repos.languages`."
 
 As you interact with the agent, notice that a dataset named `agent_analytics` is automatically created (if it didn't exist) in your project, populated with detailed agent execution logs.
+<!-- studio-milestone -->
+
+## Consumer Law Application milestone
+
+This sample is mapped to a **studio milestone** for the
+[Consumer Law Application](https://github.com/users/sweeden-ttu/projects/11) project.
+See **[`STUDIO_MILESTONE.md`](STUDIO_MILESTONE.md)** in this folder for the milestone ID,
+objectives, and demo prompts.
+

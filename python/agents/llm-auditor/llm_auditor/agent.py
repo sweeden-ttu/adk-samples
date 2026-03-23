@@ -12,7 +12,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""LLM Auditor for verifying & refining LLM-generated answers using the web."""
+"""LLM Auditor for legal/government AI claim verification."""
 
 from google.adk.agents import SequentialAgent
 
@@ -22,9 +22,8 @@ from .sub_agents.reviser import reviser_agent
 llm_auditor = SequentialAgent(
     name="llm_auditor",
     description=(
-        "Evaluates LLM-generated answers, verifies actual accuracy using the"
-        " web, and refines the response to ensure alignment with real-world"
-        " knowledge."
+        "Audits legal and government LLM outputs, verifies claims against"
+        " authoritative sources, and revises responses for trustworthy use."
     ),
     sub_agents=[critic_agent, reviser_agent],
 )

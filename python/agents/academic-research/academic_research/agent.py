@@ -12,7 +12,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""Academic_Research: Research advice, related literature finding, research area proposals, web knowledge access."""
+"""Academic_Research: legal AI V&V literature analysis and research planning."""
 
 from google.adk.agents import LlmAgent
 from google.adk.tools.agent_tool import AgentTool
@@ -28,11 +28,9 @@ academic_coordinator = LlmAgent(
     name="academic_coordinator",
     model=MODEL,
     description=(
-        "analyzing seminal papers provided by the users, "
-        "providing research advice, locating current papers "
-        "relevant to the seminal paper, generating suggestions "
-        "for new research directions, and accessing web resources "
-        "to acquire knowledge"
+        "analyzing legal AI validation and verification papers, "
+        "finding recent related work, and proposing future "
+        "research directions for trustworthy legal/government AI."
     ),
     instruction=prompt.ACADEMIC_COORDINATOR_PROMPT,
     output_key="seminal_paper",

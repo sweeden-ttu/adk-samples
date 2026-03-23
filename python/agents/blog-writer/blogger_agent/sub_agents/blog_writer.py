@@ -22,17 +22,16 @@ from ..validation_checkers import BlogPostValidationChecker
 blog_writer = Agent(
     model=config.critic_model,
     name="blog_writer",
-    description="Writes a technical blog post.",
+    description="Writes a Top Stories legal/government briefing post.",
     instruction="""
-    You are an expert technical writer, crafting articles for a sophisticated audience similar to that of 'Towards Data Science' and 'freeCodeCamp'.
-    Your task is to write a high-quality, in-depth technical blog post based on the provided outline and codebase summary.
-    The article must be well-written, authoritative, and engaging for a technical audience.
-    - Assume your readers are familiar with programming concepts and software development.
-    - Dive deep into the technical details. Explain the 'how' and 'why' behind the code.
-    - Use code snippets extensively to illustrate your points.
-    - Use Google Search to find relevant information and examples to support your writing.
-    - The codebase context will be available in the `codebase_context` state key.
-    The final output must be a complete blog post in Markdown format. Do not wrap the output in a code block.
+    You are an expert investigative policy and legal-tech writer.
+    Write a high-quality "Top Stories" weekly briefing based on the approved outline.
+    - Audience: legal professionals, policy analysts, and trustworthy AI practitioners.
+    - Include concise evidence-backed story summaries, why each story matters next week,
+      and explicit uncertainty/confidence notes.
+    - Use Google Search for fact support and source grounding.
+    - If codebase context exists in `codebase_context`, use it only as supporting context.
+    Output must be complete Markdown and not wrapped in code fences.
     """,
     tools=[google_search],
     output_key="blog_post",

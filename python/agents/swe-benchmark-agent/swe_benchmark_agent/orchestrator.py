@@ -20,6 +20,14 @@ from google.adk.planners import built_in_planner
 from google.adk.sessions.session import Session
 from google.genai import types
 
+from .resource_policy import (
+    build_failover_chain,
+    call_ralph_for_failure,
+    format_chain,
+    get_ralph_model_chain,
+    is_limit_error,
+    pick_next_model,
+)
 from . import swebench_environment, terminalbench_environment
 
 logger = logging.getLogger(__name__)
@@ -616,13 +624,17 @@ class Orchestrator:
         return session_arg
 
     async def run(
-        self, max_turns: int = 120, model_name: str = "gemini-2.5-flash"
+        self,
+        max_turns: int = 120,
+        model_name: str = "gemini-2.5-flash",
+        fallback_model_name: str | None = None,
     ) -> tuple[str | None, list]:
         """Runs the agent to solve the benchmark task.
 
         Args:
             max_turns: The maximum number of turns to allow the agent to run.
-            model_name: The name of the Gemini model to use.
+            model_name: The primary Gemini model to use.
+            fallback_model_name: Optional fallback model used after limit errors.
 
         Returns:
             tuple: (patch, trajectory) where trajectory contains all tool calls and
@@ -656,80 +668,144 @@ class Orchestrator:
             .format(PROBLEM_STATEMENT=self.env.instance["problem_statement"])
         )
 
-        agent = llm_agent.LlmAgent(
-            name="benchmark_agent",
-            model=Gemini(
-                model=model_name,
-                retry_options=types.HttpRetryOptions(
-                    attempts=10,
-                    exp_base=2,
-                    initial_delay=1,
-                    http_status_codes=[
-                        429,
-                        499,
-                        500,
-                        503,
-                        504,
-                    ],  # Retry on these HTTP errors
-                ),
-            ),
-            planner=built_in_planner.BuiltInPlanner(
-                thinking_config=types.ThinkingConfig(
-                    include_thoughts=True, thinking_budget=-1
-                )
-            ),
-            instruction=SYSTEM_INSTRUCTIONS,
-            tools=[
-                self.read_file,
-                self.create_file,
-                self.edit_file,
-                self.run_shell_command,
-                self.undo_last_edit,
-                self.submit,
-            ],
-        )
-
-        runner = runners.InMemoryRunner(agent=agent)
-        logger.info("Running agent with %d turns.", max_turns)
-        config = RunConfig(max_llm_calls=max_turns)
-        session_id = str(uuid.uuid4())
-        await runner.session_service.create_session(
-            app_name=runner.app_name,
-            user_id="user",
-            session_id=session_id,
-        )
-
         self.turn_count = 0
-        try:
-            async for event in runner.run_async(
+        model_chain = build_failover_chain(model_name, fallback_model_name)
+        logger.info(
+            "Running agent with model chain: %s", format_chain(model_chain)
+        )
+
+        for idx, active_model in enumerate(model_chain):
+            agent = llm_agent.LlmAgent(
+                name="benchmark_agent",
+                model=Gemini(
+                    model=active_model,
+                    retry_options=types.HttpRetryOptions(
+                        attempts=10,
+                        exp_base=2,
+                        initial_delay=1,
+                        http_status_codes=[
+                            429,
+                            499,
+                            500,
+                            503,
+                            504,
+                        ],  # Retry on these HTTP errors
+                    ),
+                ),
+                planner=built_in_planner.BuiltInPlanner(
+                    thinking_config=types.ThinkingConfig(
+                        include_thoughts=True, thinking_budget=-1
+                    )
+                ),
+                instruction=SYSTEM_INSTRUCTIONS,
+                tools=[
+                    self.read_file,
+                    self.create_file,
+                    self.edit_file,
+                    self.run_shell_command,
+                    self.undo_last_edit,
+                    self.submit,
+                ],
+            )
+
+            runner = runners.InMemoryRunner(agent=agent)
+            logger.info(
+                "Running agent with %d turns on model %s",
+                max_turns,
+                active_model,
+            )
+            config = RunConfig(max_llm_calls=max_turns)
+            session_id = str(uuid.uuid4())
+            await runner.session_service.create_session(
+                app_name=runner.app_name,
                 user_id="user",
                 session_id=session_id,
-                run_config=config,
-                new_message=types.Content(
-                    role="user", parts=[types.Part(text=task_specification)]
-                ),
-            ):
-                if getattr(event.content, "role", None) == "model":
-                    self.turn_count += 1
-                # Check if we should terminate due to successful submission
-                if self.patch and self.patch.strip():
-                    break
-        except Exception:  # pylint: disable=broad-exception-caught
-            logger.error(traceback.format_exc())
+            )
 
-        current_session = await runner.session_service.get_session(
-            app_name=runner.app_name,
-            user_id="user",
-            session_id=session_id,
-        )
+            run_error = None
+            try:
+                async for event in runner.run_async(
+                    user_id="user",
+                    session_id=session_id,
+                    run_config=config,
+                    new_message=types.Content(
+                        role="user", parts=[types.Part(text=task_specification)]
+                    ),
+                ):
+                    if getattr(event.content, "role", None) == "model":
+                        self.turn_count += 1
+                    # Check if we should terminate due to successful submission
+                    if self.patch and self.patch.strip():
+                        break
+            except Exception as exc:  # pylint: disable=broad-exception-caught
+                run_error = exc
+                logger.error(traceback.format_exc())
 
-        current_session = self._remove_inline_data_binary(current_session)
-        self.trajectory.extend(
-            json.loads(current_session.model_dump_json())["events"]
-        )
+            current_session = await runner.session_service.get_session(
+                app_name=runner.app_name,
+                user_id="user",
+                session_id=session_id,
+            )
+            current_session = self._remove_inline_data_binary(current_session)
+            self.trajectory.extend(
+                json.loads(current_session.model_dump_json())["events"]
+            )
+            await runner.close()
+
+            if run_error is None or self.patch:
+                break
+
+            # On any model-run failure, ask Ralph (with a new model) for a workaround.
+            ralph_model = pick_next_model(active_model, get_ralph_model_chain())
+            if ralph_model:
+                logger.warning(
+                    "Model %s failed; escalating to Ralph with model %s",
+                    active_model,
+                    ralph_model,
+                )
+                ralph_prompt = textwrap.dedent(
+                    f"""
+                    You are helping unblock a resource failure in an autonomous SWE benchmark run.
+
+                    Active model failed: {active_model}
+                    Error:
+                    {run_error}
+
+                    Provide a concise workaround plan and concrete code-edit strategy to continue.
+                    Focus on model/resource constraints and resilient fallback behavior.
+
+                    Original task:
+                    {task_specification}
+                    """
+                ).strip()
+                ralph_result = await call_ralph_for_failure(
+                    prompt=ralph_prompt,
+                    model_name=ralph_model,
+                )
+                self.trajectory.append(
+                    {
+                        "type": "ralph_escalation",
+                        "active_model": active_model,
+                        "ralph_model": ralph_model,
+                        "result": ralph_result,
+                    }
+                )
+                if ralph_result.get("status") != "ok":
+                    logger.warning(
+                        "Ralph escalation did not complete successfully: %s",
+                        ralph_result.get("reason", ralph_result.get("status")),
+                    )
+
+            if idx + 1 < len(model_chain) and is_limit_error(run_error):
+                logger.warning(
+                    "Resource limit with model %s; failing over to %s",
+                    active_model,
+                    model_chain[idx + 1],
+                )
+                continue
+            break
 
         end_time = time.time()
-        await runner.close()
         self.trajectory.append(
             {
                 "timestamp": end_time,

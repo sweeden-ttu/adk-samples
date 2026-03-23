@@ -323,6 +323,7 @@ def process_instance(
     instance: dict[str, Any],
     max_turns: int,
     model_name: str,
+    fallback_model_name: str | None = None,
     benchmark_type: str = "swebench",
 ) -> tuple[dict[str, Any], dict[str, Any]]:
     """Process a single benchmark instance.
@@ -331,6 +332,7 @@ def process_instance(
       instance: The instance dictionary to process.
       max_turns: The maximum number of turns for the agent.
       model_name: The name of the model to use.
+      fallback_model_name: Optional fallback model on limit/resource errors.
       benchmark_type: The type of benchmark ('swebench' or 'terminalbench').
 
     Returns:
@@ -356,7 +358,11 @@ def process_instance(
 
                 # Normal agent execution
                 patch, trajectory = asyncio.run(
-                    orchestrator.run(max_turns=max_turns, model_name=model_name)
+                    orchestrator.run(
+                        max_turns=max_turns,
+                        model_name=model_name,
+                        fallback_model_name=fallback_model_name,
+                    )
                 )
 
                 if patch and patch.strip():
@@ -422,6 +428,13 @@ def run(
     model_name: str = typer.Option(
         "gemini-2.5-flash", help="The name of the model to use."
     ),
+    fallback_model_name: str = typer.Option(
+        os.getenv("FALLBACK_MODEL_NAME", ""),
+        "--fallback-model-name",
+        help=(
+            "Optional fallback model used only for model limit/rate-limit errors."
+        ),
+    ),
     dataset: str = typer.Option(
         "princeton-nlp/SWE-bench_Verified",
         help=(
@@ -466,6 +479,7 @@ def run(
       instance_id_or_count: A specific instance/task ID to run, or the number of
         instances/tasks to process.
       model_name: The name of the model to use.
+      fallback_model_name: Optional fallback model for limit-style failures.
       dataset: The dataset to use. Options: 'princeton-nlp/SWE-bench_Verified' or
         'terminalbench'
       max_turns: The maximum number of turns for the agent.
@@ -498,6 +512,7 @@ def run(
         "dataset": dataset,
         "benchmark_type": benchmark_type,
         "model_name": model_name,
+        "fallback_model_name": fallback_model_name,
         "max_turns": max_turns,
         "max_workers": max_workers,
         "full_dataset": full_dataset,
@@ -618,6 +633,7 @@ def run(
                 instance,
                 max_turns,
                 model_name,
+                fallback_model_name or None,
                 benchmark_type,
             ): instance
             for instance in instances_to_run

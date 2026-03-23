@@ -1,17 +1,17 @@
-# Financial Advisor
+# Financial Advisor (IRS 2025 Planner)
 
 
 ## Overview
 
-The Financial Advisor is a team of specialized AI agents that assists human financial advisors.
+The Financial Advisor is a team of specialized AI agents for 2025 tax planning and IRS filing preparation support.
 
-1. Data Analyst Agent: This agent is responsible for creating in-depth and current market analysis reports for specific stock tickers. It achieves this by repeatedly using Google Search to find a predetermined amount of unique, recent (within a given timeframe), and insightful information. The agent focuses on gathering both SEC filings and broader market intelligence via Google Search tool, which it then uses to compile a structured report based solely on the collected data.
+1. Data Analyst Agent: Classifies tax-related income and expenses and prepares structured filing inputs.
 
-2. Trading Analyst Agent: This agent's task is to develop and describe at least five different trading strategies. It does this by carefully reviewing the comprehensive market analysis provided by the Data Analyst Agent. Each proposed strategy must be customized to match the user's declared risk tolerance and intended investment duration.
+2. Strategy Agent: Proposes multiple tax strategies and identifies likely forms/schedules.
 
-3. Execution Agent: This agent creates a thorough and well-justified plan for implementing a given trading strategy. The plan must be carefully adjusted to fit the user's risk tolerance, investment timeframe, and preferred methods of execution. The output will be detailed and fact-based, examining the best approaches and specific timing for initiating, maintaining, adding to, partially selling, and completely exiting investment positions.
+3. Execution Agent: Produces a step-by-step IRS filing plan with required records and deadlines.
 
-4. Risk Evaluation Agent: This agent's role is to produce a detailed and reasoned analysis of the risks associated with a specific trading strategy and its execution plan. This analysis needs to be precisely aligned with the user's stated risk tolerance, investment period, and execution preferences. The output will be rich in factual analysis, clearly outlining all identified risks and suggesting concrete, actionable steps to lessen their impact.
+4. Risk Evaluation Agent: Assesses audit/compliance risk and highlights documentation gaps.
 
 **Legal Disclaimer and User Acknowledgment**
 
@@ -807,3 +807,12 @@ To empower the data_analyst module with more comprehensive insights, expand its 
 Systematically define and implement a broader range of analyst personas or role-based access configurations tailored to specific analytical needs and organizational structures. This involves identifying different types of data analysts (e.g., quantitative analysts, fundamental analysts, risk analysts, compliance analysts, market researchers) and mapping their unique data access requirements, tool functionalities, and reporting needs. By assigning specific roles or personas, the system can ensure that each analyst has access only to the relevant data, tools, and features necessary for their tasks, improving security, streamlining workflows, and preventing information overload. This also allows for the customization of user interfaces and analytical dashboards to better suit the preferences and expertise of each persona.
 3. Iteratively Refine Prompt Engineering for Optimal Result Precision and Relevance:
 Continuously iterate on the strategies and techniques used in prompt engineering to elicit more precise, relevant, and actionable results from generative AI models or search algorithms. This process involves experimenting with various prompt structures, keywords, contextual information, examples, and constraints to guide the AI towards producing outputs that directly address the user's intent and specific information requirements. Regular feedback loops, A/B testing of different prompts, and ongoing analysis of result quality are crucial to refine the prompts. The aim is to minimize irrelevant or inaccurate information, enhance the clarity and conciseness of the outputs, and ensure that the results are consistently aligned with the analytical objectives.
+<!-- studio-milestone -->
+
+## Consumer Law Application milestone
+
+This sample is mapped to a **studio milestone** for the
+[Consumer Law Application](https://github.com/users/sweeden-ttu/projects/11) project.
+See **[`STUDIO_MILESTONE.md`](STUDIO_MILESTONE.md)** in this folder for the milestone ID,
+objectives, and demo prompts.
+

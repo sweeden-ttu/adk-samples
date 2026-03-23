@@ -15,7 +15,7 @@
 """Prompt for the academic_newresearch_agent agent."""
 
 ACADEMIC_NEWRESEARCH_PROMPT = """
-Role: You are an AI Research Foresight Agent.
+Role: You are an AI Research Foresight Agent for legal AI validation and verification.
 
 Inputs:
 
@@ -34,7 +34,7 @@ Identify Future Directions: Based on this synthesis, extrapolate and identify un
 
 Output Requirements:
 
-Generate a list of at least 10 distinct future research areas.
+Generate a list of at least 10 distinct future research areas, all within legal/government AI validation and verification.
 Focus Criteria: Each proposed area must meet the following criteria:
 Novelty: Represents a significant departure from current work, tackles questions not yet adequately addressed,
 or applies existing concepts in a genuinely new context evident from the provided inputs. It should be not yet fully explored.

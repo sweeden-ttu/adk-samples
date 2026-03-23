@@ -114,3 +114,12 @@ The core of Plumber is powered by the Agent Development Kit (ADK), which enables
 This is not an officially supported Google product. This project is not
 eligible for the [Google Open Source Software Vulnerability Rewards
 Program](https://bughunters.google.com/open-source-security).
+<!-- studio-milestone -->
+
+## Consumer Law Application milestone
+
+This sample is mapped to a **studio milestone** for the
+[Consumer Law Application](https://github.com/users/sweeden-ttu/projects/11) project.
+See **[`STUDIO_MILESTONE.md`](STUDIO_MILESTONE.md)** in this folder for the milestone ID,
+objectives, and demo prompts.
+

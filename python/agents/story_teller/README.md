@@ -1,8 +1,8 @@
-# Story Teller Agent
+# Story Teller Agent (Civic History)
 
 ## Overview
 
-The Story Teller Agent is a multi-agent system designed for collaborative story writing. This is a simple, yet powerful, multi-agent ADK sample that takes a user prompt and transforms it into a complete, multi-chapter story. The agent leverages a team of specialized AI agents, each with a unique role, to brainstorm, draft, critique, and edit the story, showcasing a sophisticated workflow for creative content generation.
+The Story Teller Agent is a multi-agent system designed for civic storytelling and local political history writing. It transforms prompts into structured narratives covering township history, mayoral offices, and biographies of incumbents and opponents.
 
 ## Agent Architecture
 
@@ -78,3 +78,12 @@ When you run the agent, it will use the default prompt in `agent.py` to generate
 ```
 A sci-fi mystery about a detective who is investigating a murder on a space station.
 ```
+<!-- studio-milestone -->
+
+## Consumer Law Application milestone
+
+This sample is mapped to a **studio milestone** for the
+[Consumer Law Application](https://github.com/users/sweeden-ttu/projects/11) project.
+See **[`STUDIO_MILESTONE.md`](STUDIO_MILESTONE.md)** in this folder for the milestone ID,
+objectives, and demo prompts.
+

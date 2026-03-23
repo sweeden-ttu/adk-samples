@@ -1,9 +1,9 @@
-# Marketing Agency
+# Marketing Agency (LegalLuminary)
 
 
 ## Overview
 
-This AI-powered assistant is engineered to enhance the capabilities of creative agencies when launching new websites or products. The process commences with an intelligent agent that guides users in selecting an optimal DNS domain, ensuring it aligns perfectly with the website's subject matter or the product's identity. Following this foundational step, another specialized agent takes over to facilitate the comprehensive creation of the entire website. Subsequently, a dedicated agent is deployed to generate a full suite of marketing materials. The workflow culminates with an agent focused on designing distinctive logos that are thematically consistent with the project's core topic. This multi-agent system aims to streamline and augment the creative output of the agency across the entire launch lifecycle.
+This AI-powered assistant is tuned for marketing legal-luminary.com and legal technology offerings for law firms and lawyers. It supports domain strategy, website content, campaign planning, and branding with candidate-facing messaging and cloud distribution considerations.
 
 ## Agent Details
 
@@ -377,3 +377,12 @@ The Marketing Agency platform is designed with inherent flexibility, allowing fo
 2. Implement Persistent Website Artifact Storage for Version Control and Archiving: To provide greater control, accountability, and flexibility, functionality can be added to save any generated website as a persistent digital artifact. This means the complete website structure, content, and assets would be securely stored and retrievable. This capability is crucial for enabling robust version control, allowing users to track changes over time, revert to previous iterations if needed, and maintain a clear history of development. Furthermore, it provides essential backup and archiving for future reference, auditing, or potential reuse, ensuring that valuable creative work is never lost.
 
 3. Expand Media Creation Tools with Integrated Video Production (e.g., Veo Integration): To broaden the scope of marketing materials the platform can generate, the existing media creation tools can be significantly expanded to include video production capabilities. By integrating services like Veo, the agency would gain the ability to efficiently produce high-quality, short promotional videos, social media clips, or explainer content. This diversification into video marketing is critical in today's digital landscape, enabling the creation of more engaging, dynamic, and versatile marketing assets that can be utilized across various channels, from social media campaigns to website embeds, thereby greatly enhancing client reach and engagement.
+<!-- studio-milestone -->
+
+## Consumer Law Application milestone
+
+This sample is mapped to a **studio milestone** for the
+[Consumer Law Application](https://github.com/users/sweeden-ttu/projects/11) project.
+See **[`STUDIO_MILESTONE.md`](STUDIO_MILESTONE.md)** in this folder for the milestone ID,
+objectives, and demo prompts.
+

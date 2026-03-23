@@ -99,3 +99,12 @@ To automate the execution of your deployed agent at a specific time (e.g., 9 AM 
     ```
 
 After completing these steps, your Cloud Scheduler job will be active and will trigger your "Morning Email Agent" every day at 9:00 AM. You can manage and monitor this job from the Cloud Scheduler page in the Google Cloud Console.
+<!-- studio-milestone -->
+
+## Consumer Law Application milestone
+
+This sample is mapped to a **studio milestone** for the
+[Consumer Law Application](https://github.com/users/sweeden-ttu/projects/11) project.
+See **[`STUDIO_MILESTONE.md`](STUDIO_MILESTONE.md)** in this folder for the milestone ID,
+objectives, and demo prompts.
+

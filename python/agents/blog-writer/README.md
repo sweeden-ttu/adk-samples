@@ -1,6 +1,6 @@
-# Blogger Agent
+# Blogger Agent (Top Stories)
 
-This project contains the core logic for the Blogger Agent, a multi-agent system designed to assist users in creating technical blog posts. The agent is built using the Google Agent Development Kit (ADK) and follows a modular architecture.
+This project contains the core logic for a multi-agent "Top Stories" writer designed to produce weekly deep-research legal/government briefings and forward-looking coverage.
 
 ## Getting Started with uv
 
@@ -180,3 +180,12 @@ Gemini 2.5 Flash: The Speed and Efficiency of Nanobanana
 **User:** looks good, write it
 
 **Agent:** You have two options for including visual content in your blog post...
+<!-- studio-milestone -->
+
+## Consumer Law Application milestone
+
+This sample is mapped to a **studio milestone** for the
+[Consumer Law Application](https://github.com/users/sweeden-ttu/projects/11) project.
+See **[`STUDIO_MILESTONE.md`](STUDIO_MILESTONE.md)** in this folder for the milestone ID,
+objectives, and demo prompts.
+

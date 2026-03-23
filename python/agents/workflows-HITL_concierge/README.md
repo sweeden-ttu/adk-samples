@@ -54,3 +54,12 @@ adk deploy workflows-HITL/agent.py:root_agent --display-name "Interactive Concie
 ```
 
 After deployment, you can interact with the agent through the provided endpoint. The agent will prompt you for input and guide you through creating an itinerary.
+<!-- studio-milestone -->
+
+## Consumer Law Application milestone
+
+This sample is mapped to a **studio milestone** for the
+[Consumer Law Application](https://github.com/users/sweeden-ttu/projects/11) project.
+See **[`STUDIO_MILESTONE.md`](STUDIO_MILESTONE.md)** in this folder for the milestone ID,
+objectives, and demo prompts.
+

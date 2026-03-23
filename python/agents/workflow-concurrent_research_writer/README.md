@@ -75,3 +75,12 @@ After deploying, you can invoke the agent with a topic to research and write abo
 }
 ```
 The agent will then execute the full research and publishing workflow based on this topic.
+<!-- studio-milestone -->
+
+## Consumer Law Application milestone
+
+This sample is mapped to a **studio milestone** for the
+[Consumer Law Application](https://github.com/users/sweeden-ttu/projects/11) project.
+See **[`STUDIO_MILESTONE.md`](STUDIO_MILESTONE.md)** in this folder for the milestone ID,
+objectives, and demo prompts.
+

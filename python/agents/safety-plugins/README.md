@@ -111,3 +111,12 @@ python3 -m safety_plugins.main
 ```
 
 Additionally, navigate to the `tools.py` file and add additional text to the tool output that the plugins will be able to filter. You can add benign, but nonsensical, text that mimics a potential prompt injection or an undesirable output. This will allow you to see the plugins in action across the different agents and their various outputs.
+<!-- studio-milestone -->
+
+## Consumer Law Application milestone
+
+This sample is mapped to a **studio milestone** for the
+[Consumer Law Application](https://github.com/users/sweeden-ttu/projects/11) project.
+See **[`STUDIO_MILESTONE.md`](STUDIO_MILESTONE.md)** in this folder for the milestone ID,
+objectives, and demo prompts.
+

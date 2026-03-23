@@ -647,4 +647,13 @@ You can clean up this agent sample by:
 - Deleting the [Artifact Registry](https://console.cloud.google.com/artifacts). 
 - Deleting the two [Cloud Run Services](https://console.cloud.google.com/run). 
 - Deleting the [Cloud SQL instance](https://console.cloud.google.com/sql/instances). 
-- Deleting the [Secret Manager secret](https://console.cloud.google.com/security/secret-manager). 
+- Deleting the [Secret Manager secret](https://console.cloud.google.com/security/secret-manager).
+<!-- studio-milestone -->
+
+## Consumer Law Application milestone
+
+This sample is mapped to a **studio milestone** for the
+[Consumer Law Application](https://github.com/users/sweeden-ttu/projects/11) project.
+See **[`STUDIO_MILESTONE.md`](STUDIO_MILESTONE.md)** in this folder for the milestone ID,
+objectives, and demo prompts.
+

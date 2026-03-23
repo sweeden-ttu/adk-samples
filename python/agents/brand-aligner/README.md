@@ -115,3 +115,12 @@ The agent relies on the following key environment variables (defined in `.env`):
 * `PROJECT_ID`: The Google Cloud Project ID.
 * `LOCATION`: The Google Cloud region (e.g., `us-central1`).
 * `AUTH_ID`, `OAUTH_CLIENT_ID`, `OAUTH_CLIENT_SECRET`: Authentication credentials for the OAuth2 flow (if running in standalone mode).
+<!-- studio-milestone -->
+
+## Consumer Law Application milestone
+
+This sample is mapped to a **studio milestone** for the
+[Consumer Law Application](https://github.com/users/sweeden-ttu/projects/11) project.
+See **[`STUDIO_MILESTONE.md`](STUDIO_MILESTONE.md)** in this folder for the milestone ID,
+objectives, and demo prompts.
+

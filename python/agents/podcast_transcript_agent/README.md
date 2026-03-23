@@ -147,3 +147,12 @@ This agent is designed to be easily customizable:
 *   **Authentication Errors**: Ensure that your API key or Vertex AI environment variables are correctly set in the `.env` file.
 *   **Dependency Issues**: Make sure you have installed all the required dependencies from `requirements.txt` in your virtual environment.
 *   **File Not Found**: The example scripts use relative paths. Make sure you are running them from the root of the `podcast_transcript_agent` directory.
+<!-- studio-milestone -->
+
+## Consumer Law Application milestone
+
+This sample is mapped to a **studio milestone** for the
+[Consumer Law Application](https://github.com/users/sweeden-ttu/projects/11) project.
+See **[`STUDIO_MILESTONE.md`](STUDIO_MILESTONE.md)** in this folder for the milestone ID,
+objectives, and demo prompts.
+

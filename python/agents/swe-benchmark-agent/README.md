@@ -64,7 +64,17 @@ The agent operates autonomously within the Docker environment, using shell comma
         export GOOGLE_GENAI_USE_VERTEXAI=true
         export GOOGLE_CLOUD_PROJECT=<your-project-id>
         export GOOGLE_CLOUD_LOCATION=<your-project-location>
+        export FALLBACK_MODEL_NAME=gemini-2.5-flash-lite
         ```
+
+    *   Resource-aware model failover is enabled for limit-style errors (`429`,
+        `RESOURCE_EXHAUSTED`, overload signals). The agent will retry on
+        `FALLBACK_MODEL_NAME` only when the primary model run fails with one of
+        these errors.
+    *   On any model-run failure, the orchestrator also escalates to `ralph`
+        with a new model to request a workaround strategy. Ralph model selection
+        uses `RALPH_MODEL_CHAIN` (comma-separated) or defaults to:
+        `gemini-3.1-pro-preview,gemini-3.1-flash-preview,gemini-2.5-flash`.
 
 
 ## Running Tests
@@ -92,6 +102,18 @@ To run evaluation on the full SWE-bench Verified dataset:
 
 ```bash
 uv run python -m swe_benchmark_agent.main --full-dataset --evaluate --max-workers 4
+```
+
+To explicitly set a fallback model at runtime:
+
+```bash
+uv run python -m swe_benchmark_agent.main --fallback-model-name gemini-2.5-flash-lite
+```
+
+To customize Ralph escalation models:
+
+```bash
+export RALPH_MODEL_CHAIN="gemini-3.1-pro-preview,gemini-3.1-flash-preview,gemini-2.5-flash"
 ```
 
 To evaluate on a specific number of instances (e.g., the first 10):
@@ -133,3 +155,12 @@ The SWE Agent can be customized to better suit your requirements. For example:
  1. **Use a different model:** You can change the model used by the agent by modifying the `main.py` file.
  2. **Add more tools:** You can add more tools to the agent to give it more capabilities.
  3. **Support more benchmarks:** You can add support for more benchmarks by creating a new environment and updating the `main.py` file.
+<!-- studio-milestone -->
+
+## Consumer Law Application milestone
+
+This sample is mapped to a **studio milestone** for the
+[Consumer Law Application](https://github.com/users/sweeden-ttu/projects/11) project.
+See **[`STUDIO_MILESTONE.md`](STUDIO_MILESTONE.md)** in this folder for the milestone ID,
+objectives, and demo prompts.
+

@@ -1,8 +1,8 @@
-# Google Trends Agent
+# Google Trends Agent (Election Trends)
 
 ## Overview
 
-The Google Trends Agent is an AI agent designed to surface the newest Google Trends in real-time. It can identify emerging topics, analyze their velocity, and provide insights into what is currently capturing the world's attention. This is useful for content creators, marketers, and analysts who need to stay ahead of the curve. For example, a marketer could use this agent as part of their workflow to design a marketing campaign based on a trend in a specific region or city that relates to the product or service they promote.
+The Google Trends Agent is configured to analyze voter trend signals, especially primary-election trends that may carry through to the November 3rd general election. It identifies emerging terms, regional momentum, and potential carryover indicators.
 
 ## Disclaimer
 
@@ -184,3 +184,12 @@ You can customize this agent to fit your specific needs:
 *   **Change Data Source:** Modify the agent's tools to pull trend data from different sources, such as social media APIs or other analytics platforms.
 *   **Enhance Analysis:** Add new tools to perform more in-depth analysis on the trends, deeper research (e.g. using Google Search as an additional tool) such as sentiment analysis or forecasting.
 *   **Add Notifications:** Integrate tools that send alerts via email or Slack when a new trend matching specific criteria is detected.
+<!-- studio-milestone -->
+
+## Consumer Law Application milestone
+
+This sample is mapped to a **studio milestone** for the
+[Consumer Law Application](https://github.com/users/sweeden-ttu/projects/11) project.
+See **[`STUDIO_MILESTONE.md`](STUDIO_MILESTONE.md)** in this folder for the milestone ID,
+objectives, and demo prompts.
+

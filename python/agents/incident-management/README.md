@@ -180,3 +180,12 @@ Do you want me to proceed with creating the incident?
 >Ticket Creator: **dynamic user identity**
 >
 >Time of Creation: xxxxx
+<!-- studio-milestone -->
+
+## Consumer Law Application milestone
+
+This sample is mapped to a **studio milestone** for the
+[Consumer Law Application](https://github.com/users/sweeden-ttu/projects/11) project.
+See **[`STUDIO_MILESTONE.md`](STUDIO_MILESTONE.md)** in this folder for the milestone ID,
+objectives, and demo prompts.
+

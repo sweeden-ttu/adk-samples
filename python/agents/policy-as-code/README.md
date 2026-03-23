@@ -140,3 +140,12 @@ For deep dives into the implementation, check the `docs/` folder:
 - [High-Level Architecture](./docs/HIGH_LEVEL_DETAILS.md)
 - [Low-Level Implementation](./docs/LOW_LEVEL_DETAILS.md)
 - [Memory Implementation](./docs/MEMORY_IMPLEMENTATION.md)
+<!-- studio-milestone -->
+
+## Consumer Law Application milestone
+
+This sample is mapped to a **studio milestone** for the
+[Consumer Law Application](https://github.com/users/sweeden-ttu/projects/11) project.
+See **[`STUDIO_MILESTONE.md`](STUDIO_MILESTONE.md)** in this folder for the milestone ID,
+objectives, and demo prompts.
+

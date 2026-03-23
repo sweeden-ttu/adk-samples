@@ -194,3 +194,12 @@ The Image Scoring Agent implements a sequential workflow using the following sub
 6. The workflow terminates when either:
    * The image score meets or exceeds the threshold
    * The maximum number of iterations is reached
+<!-- studio-milestone -->
+
+## Consumer Law Application milestone
+
+This sample is mapped to a **studio milestone** for the
+[Consumer Law Application](https://github.com/users/sweeden-ttu/projects/11) project.
+See **[`STUDIO_MILESTONE.md`](STUDIO_MILESTONE.md)** in this folder for the milestone ID,
+objectives, and demo prompts.
+

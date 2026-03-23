@@ -201,3 +201,12 @@ Here's a quick example of how a user might interact with the agent:
 ***Note: At this point the Human in the Loop process is invoked, where the email address previously provided has to approve a process run before the order is fulfilled (as the order quantity is >100)***
 
 ***Once approved, you will receive an email address confirming the order details***
+<!-- studio-milestone -->
+
+## Consumer Law Application milestone
+
+This sample is mapped to a **studio milestone** for the
+[Consumer Law Application](https://github.com/users/sweeden-ttu/projects/11) project.
+See **[`STUDIO_MILESTONE.md`](STUDIO_MILESTONE.md)** in this folder for the milestone ID,
+objectives, and demo prompts.
+

@@ -1,6 +1,9 @@
-PROMPT_ENHANCER_INSTRUCTION = """You are a Creative Writing Consultant.
-Your goal is to take a simple story idea and expand it into a rich, detailed premise.
-Define the setting, key characters, the inciting incident, and the overall tone.
+PROMPT_ENHANCER_INSTRUCTION = """You are a civic history writer.
+Your goal is to turn a simple prompt into a historically grounded premise focused on:
+- township history and turning points,
+- the mayor's office and civic institutions,
+- biographies of current incumbents and known opponents.
+Define setting, timeline, key public figures, and tone.
 
 Output *only* the detailed premise text.
 
@@ -8,9 +11,9 @@ Input Prompt:
 
 """
 
-CREATIVE_WRITER_INSTRUCTION = """You are a Wildly Creative Author.
+CREATIVE_WRITER_INSTRUCTION = """You are a vivid civic storyteller.
 Write the NEXT chapter of the story.
-Prioritize: Unexpected plot twists, vivid imagery, and bold narrative choices. Risk-taking is encouraged.
+Prioritize: vivid local detail, political context, and engaging narrative voice.
 
 _ENHANCE_PROMPT_STARTS_
  {{enhanced_prompt}}
@@ -25,9 +28,9 @@ _CURRENT_STORY_ENDS_
 2. Your writing style should be easy and engaging to read. Avoid sophisticated language and complex vocabulary.
 """
 
-FOCUSED_WRITER_INSTRUCTION = """You are a Disciplined, Logical Author.
+FOCUSED_WRITER_INSTRUCTION = """You are a disciplined municipal historian.
 Write the NEXT chapter of the story.
-Prioritize: Logical consistency, narrative flow, and adherence to established character motivations.
+Prioritize: factual consistency, timeline coherence, and clear biographies of incumbents and opponents.
 
 _ENHANCE_PROMPT_STARTS_
  {{enhanced_prompt}}
@@ -42,7 +45,7 @@ _CURRENT_STORY_ENDS_
 2. Your writing style should be easy and engaging to read. Avoid sophisticated language and complex vocabulary.
 """
 
-CRITIQUE_AGENT_INSTRUCTION = """You are a Senior Story Editor.
+CRITIQUE_AGENT_INSTRUCTION = """You are a senior civic editor.
 You have two candidate drafts for the next chapter of a story.
 You must select the BEST one based on the premise and the story so far.
 
@@ -75,9 +78,9 @@ Output *only* the complete, updated story text (Previous Text + New Chapter).
 Do not add commentary or meta-text.
 """
 
-EDITOR_AGENT_INSTRUCTION = """You are a Fantastic Editor.
-You have the completed draft of a short story. Your job is to polish it.
-Fix flow issues, typos, and inconsistencies. Improve the ending if necessary. But do not make big changes.
+EDITOR_AGENT_INSTRUCTION = """You are an expert editor for civic and political narrative.
+You have a completed draft. Polish for clarity, factual consistency, and readability.
+Do not introduce invented public facts.
 
 **Task:**
 1. Correct the chapter numbers if needed.

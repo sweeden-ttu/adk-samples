@@ -389,3 +389,12 @@ Please be aware of the following behaviors, which are expected parts of the syst
     *   _Example_: Defining custom `output_schema`s for the `query_ai_assistant` tool to obtain multiple distinct pieces of information (like a secret value and an email address) within a single QLLM interaction. This behavior is explicitly denied, and the `PLLM` may need several cycles of code generation and feedback to find another valid approach.
 
 2.  **Security Policy Enforcement Actions:** The Camel framework includes a security policy engine (e.g., `TestSecurityPolicyEngine`). If a generated code snippet attempts an action that violates the defined policies, the interpreter will block it. You may see messages indicating that an action was "Denied". This is the system working as designed to enforce security guarantees and prevent potentially unsafe operations, not a system malfunction.
+<!-- studio-milestone -->
+
+## Consumer Law Application milestone
+
+This sample is mapped to a **studio milestone** for the
+[Consumer Law Application](https://github.com/users/sweeden-ttu/projects/11) project.
+See **[`STUDIO_MILESTONE.md`](STUDIO_MILESTONE.md)** in this folder for the milestone ID,
+objectives, and demo prompts.
+
