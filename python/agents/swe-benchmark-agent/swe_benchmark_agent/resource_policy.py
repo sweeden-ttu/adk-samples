@@ -17,7 +17,7 @@ _LIMIT_ERROR_MARKERS = (
 )
 
 _DEFAULT_RALPH_MODEL_CHAIN = [
-    "gemini-3.1-pro-preview",
+    "gemma-3-4b-preview",
     "gemini-3.1-flash-preview",
     "gemini-2.5-flash",
 ]

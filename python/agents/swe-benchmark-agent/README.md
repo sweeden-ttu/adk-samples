@@ -74,7 +74,7 @@ The agent operates autonomously within the Docker environment, using shell comma
     *   On any model-run failure, the orchestrator also escalates to `ralph`
         with a new model to request a workaround strategy. Ralph model selection
         uses `RALPH_MODEL_CHAIN` (comma-separated) or defaults to:
-        `gemini-3.1-pro-preview,gemini-3.1-flash-preview,gemini-2.5-flash`.
+        `gemma-3-4b-preview,gemini-3.1-flash-preview,gemini-2.5-flash`.
 
 
 ## Running Tests
@@ -113,7 +113,7 @@ uv run python -m swe_benchmark_agent.main --fallback-model-name gemini-2.5-flash
 To customize Ralph escalation models:
 
 ```bash
-export RALPH_MODEL_CHAIN="gemini-3.1-pro-preview,gemini-3.1-flash-preview,gemini-2.5-flash"
+export RALPH_MODEL_CHAIN="gemma-3-4b-preview,gemini-3.1-flash-preview,gemini-2.5-flash"
 ```
 
 To evaluate on a specific number of instances (e.g., the first 10):
